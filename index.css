@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    /* box-sizing: border-box; */
+}
+
+body {
+    font-family: 'Inter', 'Nunito Sans', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* background-image: linear-gradient(109deg, #009dff, #1d242657, #0083a3, rgb(111, 132, 132)); */
+    background-image: url(ChatGPT\ Image\ Aug\ 22\,\ 2025\,\ 06_04_30\ PM.png);
+    background-size: cover;
+
+    min-height: 100vh;
+
+    color: #edededdd;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+}
+
+.search_bar {
+    display: flex;
+    box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
+    border-radius: 30px;
+    width: 100%;
+    align-items: center;
+    font-size: 5vw;
+
+    margin-bottom: 2vw;
+    transition: .5s;
+    outline: none;
+
+    padding: 1vw;
+
+
+
+}
+
+.temperature {
+
+
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    top: 5vw;
+    left: 1vw;
+    font-size: 2.5vw;
+
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+
+    margin-bottom: 20px;
+    line-height: 4vw;
+
+
+}
+
+.temp {
+    display: block;
+}
+
+.main {
+    margin: 5vw;
+    background: rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border-radius: 8vw;
+    padding: 8vw;
+    box-shadow: 5px px 40px rgba(123, 137, 161, 0.89);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#user_input {
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    background: transparent;
+    color: rgba(66, 65, 65, 0.8);
+    font-size: 2vw;
+
+}
+
+#user_input::placeholder {
+    color: rgba(66, 65, 65, 0.8);
+
+}
+
+#user_input:focus {
+    box-shadow: #3b82f6;
+
+}
+
+.main button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #21a4ea9c;
+    padding: 1vw;
+
+    border: none;
+    color: #fff;
+
+    border-radius: 30px;
+    font-size: 1.5vw;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 5px 5px 5px black;
+
+}
+
+button:hover {
+    cursor: pointer;
+
+
+}
+
+button:active {
+    /* background-color: #c0c1c3aa; */
+    transform: scale(.9);
+    box-shadow: 5px 5px 5px black;
+}
+
+
+.location_details {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    height: 0;
+    overflow: hidden;
+    font-size: 2.4vw;
+    width: 100%;
+    border-radius: 30px;
+
+    box-shadow: 5px 14px 9px rgb(59, 134, 164);
+    text-shadow: 4px 5px 6px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: .8s ease-in-out;
+}
+
+.main_height {
+    opacity: 1;
+    height: 5vw;
+    padding: 4vw;
+}
