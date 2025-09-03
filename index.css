@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    font-family: math;
     /* box-sizing: border-box; */
 }
 
@@ -22,19 +23,47 @@ body {
 
 }
 
+h1 {
+    color: #bebdc6;
+    ;
+    text-shadow: 1px solid white;
+    box-shadow: 5px 1px 1px solid black;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+
+}
+
+.main {
+
+    background: rgb(0 83 145 / 15%);
+    border: 8px solid #2b5a9e38;
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border-radius: 8vw;
+    padding: 1.5rem;
+    box-shadow: 5px px 40px rgba(159, 180, 217, 0.89);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+
+}
+
 .search_bar {
     display: flex;
+    justify-content: space-around;
+    align-items: center;
     box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
     border-radius: 30px;
-    width: 100%;
-    align-items: center;
-    font-size: 5vw;
+
+    padding: .5rem;
+    font-size: .5rem;
+
 
     margin-bottom: 2vw;
     transition: .5s;
-    outline: none;
 
-    padding: 1vw;
 
 
 
@@ -43,17 +72,11 @@ body {
 .temperature {
 
 
-    position: absolute;
+
     display: flex;
     flex-direction: column;
-    top: 5vw;
-    left: 1vw;
-    font-size: 2.5vw;
 
 
-    font-weight: 700;
-
-    color: #ffffff;
 
     text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
 
@@ -67,29 +90,15 @@ body {
     display: block;
 }
 
-.main {
-    margin: 5vw;
-    background: rgba(255, 255, 255, 0.15);
-
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    border-radius: 8vw;
-    padding: 8vw;
-    box-shadow: 5px px 40px rgba(123, 137, 161, 0.89);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-}
 
 #user_input {
     border: none;
     border-radius: 30px;
     outline: none;
     background: transparent;
-    color: rgba(66, 65, 65, 0.8);
-    font-size: 2vw;
+    color: rgba(0, 0, 0, 0.541);
+    font-size: 1rem;
+
 
 }
 
@@ -107,7 +116,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #21a4ea9c;
+    background: #2168ea8c;
     padding: 1vw;
 
     border: none;
@@ -141,9 +150,10 @@ button:active {
     align-items: start;
     height: 0;
     overflow: hidden;
-    font-size: 2.4vw;
-    width: 100%;
+    font-size: .8rem;
+    width: 80%;
     border-radius: 30px;
+    padding: .5rem;
 
     box-shadow: 5px 14px 9px rgb(59, 134, 164);
     text-shadow: 4px 5px 6px rgba(0, 0, 0, 0.4);
@@ -153,6 +163,18 @@ button:active {
 
 .main_height {
     opacity: 1;
-    height: 5vw;
-    padding: 4vw;
+    height: 5rem;
+    width: 80%;
+    padding: 2rem;
+}
+
+@media (max-width:500px) {
+    .main {
+        width: 70%;
+        padding: 1rem;
+    }
+
+    body {
+        background-image: linear-gradient(109deg, #009dff, #1d242657, #0083a3, rgb(111, 132, 132));
+    }
 }
