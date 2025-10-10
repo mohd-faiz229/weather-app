@@ -9,80 +9,56 @@
 </head>
 
 <body>
-    <h1> Check Todays Weather</h1>
+    <h1>Check Todays Weather</h1>
     <div class="main">
-        <div class="search_bar"><input onclick="main_transition(event)" id="user_input" type="text"
-                placeholder="enter city name" class="custom-cursor">
-
+        <div class="search_bar">
+            <input onclick="main_transition(event)" id="user_input" type="text" placeholder="enter city name"
+                class="custom-cursor">
             <button onclick="getWeather()">Search</button>
         </div>
 
         <div class="location_details">
-            <div> City : <span id="City"></span></div>
-            <div>State : <span id="State"></span></div>
-            <div>Temperature :<span id="temp"> </span></div>
+            <div>City: <span id="City"></span></div>
+            <div>State: <span id="State"></span></div>
+            <div>Temperature: <span id="temp"></span></div>
             <span id="icon"></span>
             <span>Air Quality: <span class="aqi"></span></span>
-
         </div>
-
-
-
-
-
-
     </div>
-
 
     <script>
         async function getWeather() {
-            let val = document.querySelector("#user_input").innerHTML;
-            if (val === "" && val === Number) {
-                prompt("Enter City Name")
+            let val = document.querySelector("#user_input").value;
+
+            if (val.trim() === "") {
+                alert("Enter City Name");
+                return; // stop if input is empty
             }
-            let city = document.querySelector("#user_input").value;
-            document.querySelector("#user_input")
+
+            let city = val;
+
+            try {
+               const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=462841e27813480d88781654250410&q=${city}&aqi=yes`);
+                const data = await response.json();
 
 
-            // By thenables
+                console.log(data);
 
-            // const response = fetch(`http://api.weatherapi.com/v1/current.json?key=2fbda11260dc40779b0123531252108&q=${city}&aqi=yes`).then((res) => res.json()).then((data) => {
-            //     document.querySelector("#City").innerHTML = data.location.name;
-            //     console.log(data);
-
-
-
-
-            // })
-
-            // By Aync Await
-            const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=2fbda11260dc40779b0123531252108&q=${city}&aqi=yes`);
-            const data = await response.json();
-
-            console.log(data)
-
-            document.querySelector("#City").innerHTML = `${data.location.name}${data.location.country}`
-            document.querySelector("#State").innerHTML = `${data.location.region}`
-            document.querySelector("#temp").innerHTML = `${data.current.temp_c}°C `
-            document.querySelector("#icon").innerHTML = `<img src="${data.current.condition.icon}" alt="Weather Icon">`;
-            document.querySelector(".aqi").innerHTML = `${data.current.air_quality.co}`
-
-
-
-
-
-
-
+                document.querySelector("#City").innerHTML = `${data.location.name}, ${data.location.country}`;
+                document.querySelector("#State").innerHTML = `${data.location.region}`;
+                document.querySelector("#temp").innerHTML = `${data.current.temp_c}°C`;
+                document.querySelector("#icon").innerHTML = `<img src="${data.current.condition.icon}" alt="Weather Icon">`;
+                document.querySelector(".aqi").innerHTML = `${data.current.air_quality.co.toFixed(2)}`;
+            } catch (error) {
+                console.error("Error fetching weather:", error);
+                alert("Failed to fetch weather. Check city name or API key.");
+            }
         }
+
         function main_transition(e) {
             let main_show = e.target.parentElement.parentElement.lastElementChild;
             main_show.classList.add("main_height");
-
-
-
-
         }
-
     </script>
 </body>
 

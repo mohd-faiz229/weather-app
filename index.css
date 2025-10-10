@@ -19,14 +19,14 @@ body {
     min-height: 100vh;
 
     color: #edededdd;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(28, 130, 194, 0.3);
 
 }
 
 h1 {
-    color: #bebdc6;
+    color: #e8edf0ef;
     ;
-    text-shadow: 1px solid white;
+    text-shadow: 10px solid rgb(47, 45, 45);
     box-shadow: 5px 1px 1px solid black;
     margin-bottom: 1rem;
     font-size: 2rem;
@@ -117,17 +117,17 @@ h1 {
     align-items: center;
     justify-content: center;
     background: #2168ea8c;
-    padding: 1vw;
+    padding: .5rem ;
 
     border: none;
     color: #fff;
 
     border-radius: 30px;
-    font-size: 1.5vw;
+    font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
     transition: 0.2s ease;
-    box-shadow: 5px 5px 5px black;
+    box-shadow: 1px 5px 5px black;
 
 }
 
